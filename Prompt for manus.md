@@ -1,106 +1,79 @@
-NTH-Hybrid-RMAT — Training Feasibility Benchmark
+NTH-Hybrid-Lite V2 — Real Hardware Performance Benchmark
 
-Analyze the attached nth-pvp-config.json, which contains a proposed advanced neural network architecture for our existing Minecraft PvP project.
+Implement a minimal, standalone benchmarking harness for the three neural architectures specified in the attached configs.json and report.md.
 
-Your objective is to determine how long training this neural network would actually take using your current execution environment.
+Target my actual Windows laptop:
 
-DO NOT initiate full-scale training yet.
+* Intel Core i5-1135G7.
+* Intel Iris Xe integrated graphics.
+* CPU-first FP32 execution.
+* Existing Rust/Rayon combat simulator.
 
-1. Hardware discovery
+Objective
 
-Identify and verify:
+Determine the actual achievable end-to-end training throughput of:
 
-* CPU model and available cores.
-* GPU availability and model.
-* Available RAM and VRAM.
-* Supported numerical precision and acceleration.
-* Execution time and resource restrictions.
-* Available machine learning frameworks.
+* NTH-Lite-Speed: 173,474 parameters.
+* NTH-Lite-Balanced: 390,183 parameters.
+* NTH-Lite-Max: 493,003 parameters.
 
-2. Architecture validation
+Do not begin full-scale training.
 
-Inspect the supplied configuration and validate its tensor dimensions, architectural connections, recurrent state handling and parameter counts.
+Benchmark requirements
 
-The proposed configuration contains:
+Implement the specified architectures faithfully, including genuine gated attention, recurrent memory, tactical modulation, opponent prediction and asymmetric critics.
 
-* 4,116,543 inference parameters.
-* 8,503,491 total training parameters.
-* 256 parallel environments.
-* 65,536 transitions per batch.
-* Four PPO update epochs.
-* 500 million planned environment steps.
+Measure separately:
 
-Do not silently simplify the neural architecture.
+* Simulator-only steps/sec.
+* Actor inference steps/sec.
+* Attention processing overhead.
+* GRU processing overhead.
+* Forward-pass throughput.
+* Backward-pass throughput.
+* Optimizer update duration.
+* Complete recurrent PPO training steps/sec.
+* CPU utilization.
+* RAM consumption.
+* Sustained temperature and clock speeds, where accessible.
 
-3. Actual performance benchmarking
+Test parallel arena counts of 32, 64, 128, 256 and 512.
 
-Implement only the minimum components required to benchmark the proposed architecture using the existing combat simulator.
+Test CPU thread counts of 1, 2, 4 and 8.
 
-Measure:
+Investigate MKL, oneDNN, AVX2, AVX-512 and fused GRU operations wherever supported.
 
-* Actor inference throughput.
-* Simulator throughput.
-* Batched environment throughput.
-* Neural network forward-pass performance.
-* Backpropagation performance.
-* Complete recurrent PPO update duration.
-* Opponent inference overhead.
-* Peak RAM and VRAM consumption.
-* Checkpoint serialization overhead.
+Verify that gradients actually propagate through the attention mechanism and all required trainable modules.
 
-Benchmark complete training cycles, including experience collection and gradient updates. Do not extrapolate solely from raw simulator speed.
+Use real simulator-generated training samples, not exclusively synthetic tensors.
 
-Test multiple parallel environment counts, including 16, 32, 64, 128 and 256 where feasible.
+Verification
 
-Limit active benchmarking to approximately five minutes of execution.
+Validate parameter counts against the supplied configurations. Report and resolve any discrepancies.
 
-4. Training duration estimation
+Check for numerical instability, incorrect recurrent-state handling, memory leaks, thread oversubscription and invalid PPO updates.
 
-Using actual measured end-to-end throughput, calculate estimated training durations for:
+Do not silently simplify any architecture to improve benchmark results.
 
-* 100,000 steps.
+Final report
+
+Provide measured throughput for all three architectures and estimated training durations for:
+
 * 1 million steps.
 * 5 million steps.
 * 15 million steps.
-* 50 million steps.
+* 30 million steps.
 * 100 million steps.
-* 250 million steps.
-* 500 million steps.
+* 200 million steps.
 
-Include evaluation, checkpointing, historical opponent sampling and league training overhead.
+Compare measured results against Fable’s analytical projections.
 
-Distinguish measured results from extrapolated estimates.
+Include a live progress bar, current benchmark stage, elapsed time, steps/sec and actual diagnostic feedback.
 
-5. Optimization
+Recommend the fastest stable configuration for each architecture.
 
-Identify potential performance bottlenecks and estimate the benefits of:
+Keep the benchmark lightweight and minimize Manus credit consumption. Reuse the existing simulator and dependencies wherever possible.
 
-* Vectorized environments.
-* Batched inference.
-* Mixed precision.
-* Compiled neural network execution.
-* Parallel CPU simulation.
-* GPU acceleration.
-* Eliminating rendering during training.
-* Efficient recurrent-state caching.
+No rendering. No cloud computing. No website. No unnecessary research. No full-scale training.
 
-Preserve the proposed neural architecture and combat intelligence.
-
-6. Final report
-
-Provide:
-
-* Verified hardware specifications.
-* Measured end-to-end training steps per second.
-* Optimal parallel environment count.
-* Estimated training durations.
-* Estimated Manus credit consumption, if measurable.
-* Maximum feasible training volume within the current environment.
-* Whether training can survive execution interruptions through checkpoints.
-* Recommended training strategy.
-
-If the environment cannot execute the architecture, explicitly report the blocker rather than inventing benchmarks.
-
-Do not modify the working Minecraft renderer.
-
-Do not begin full training until I explicitly authorize it.
+Execute the benchmarks and return genuine measurements.
